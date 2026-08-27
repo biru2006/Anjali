@@ -1,0 +1,322 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#2e1a12;
+  --rose:#f2a65c;
+  --rose-deep:#c9622e;
+  --gold:#ffd27a;
+  --gold-deep:#b8862f;
+  --plum:#1c0d10;
+  --cream:#fff4e4;
+}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:"Cormorant Garamond",Georgia,serif;background:#150a0c;color:#fff4e4;
+  -webkit-tap-highlight-color:transparent;}
+button{font:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ================= preloader ================= */
+.preloader{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#331b12,#120908 72%);
+  display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s;}
+.preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.preloader-inner{text-align:center}
+.preloader-text{font:600 11px/1.4 "Poppins",Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#f2d9c2;opacity:.85}
+.dots i{font-style:normal;animation:dotPulse 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dotPulse{0%,60%,100%{opacity:.2}30%{opacity:1}}
+.progress-track{width:150px;height:3px;background:#ffffff1a;border-radius:3px;margin:16px auto 0;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold-deep),var(--rose));transition:width .25s ease}
+
+/* ================= preloader: blooming marigold loader ================= */
+.bloom-loader{position:relative;width:64px;height:64px;margin:0 auto 22px}
+.petal-l{position:absolute;left:50%;top:50%;width:13px;height:25px;margin:-25px 0 0 -6.5px;
+  background:linear-gradient(180deg,var(--gold),var(--rose-deep));border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  transform-origin:50% 100%;transform:rotate(var(--r)) scale(.6);opacity:.45;
+  animation:bloomPulse 1.6s ease-in-out infinite}
+.petal-l:nth-child(2){animation-delay:.1s}.petal-l:nth-child(3){animation-delay:.2s}
+.petal-l:nth-child(4){animation-delay:.3s}.petal-l:nth-child(5){animation-delay:.4s}.petal-l:nth-child(6){animation-delay:.5s}
+@keyframes bloomPulse{0%,100%{transform:rotate(var(--r)) scale(.6);opacity:.45}50%{transform:rotate(var(--r)) scale(1);opacity:1}}
+.bloom-center{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff2d2,var(--gold-deep));box-shadow:0 0 10px #f2a65c99;z-index:2}
+
+/* ================= signature: the rakhi thread (progress nav) ================= */
+.rakhi-thread{position:fixed;z-index:40;pointer-events:none;
+  right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:12px}
+.rakhi-thread::before{content:"";position:absolute;left:50%;top:2px;bottom:2px;width:1px;transform:translateX(-50%);
+  background:repeating-linear-gradient(180deg,#ffffff3a 0 4px,transparent 4px 8px);z-index:-1}
+.rakhi-thread .knot{width:7px;height:7px;border-radius:50%;background:#ffffff2a;box-shadow:0 0 0 3px #150a0c;transition:.4s}
+.rakhi-thread .knot.done{background:radial-gradient(circle at 35% 30%,#fff2d2,var(--gold-deep));box-shadow:0 0 8px #e9c07f99,0 0 0 3px #150a0c}
+.rakhi-thread .knot.current{background:radial-gradient(circle at 35% 30%,#ffe0b0,var(--rose-deep));
+  box-shadow:0 0 0 3px #150a0c,0 0 12px #f2a65ccc;transform:scale(1.4);animation:knotPulse 1.6s ease-in-out infinite}
+@keyframes knotPulse{50%{box-shadow:0 0 0 3px #150a0c,0 0 18px #f2a65cee}}
+.thread-bow{font-size:13px;opacity:.25;margin-top:2px;transition:opacity .5s,transform .5s;transform:scale(.8)}
+.thread-bow.done{opacity:1;transform:scale(1.15)}
+
+/* ================= base screen system ================= */
+.screen{position:absolute;inset:0;display:none;align-items:center;justify-content:center;overflow:hidden;opacity:0}
+.screen.active{display:flex;animation:in .85s cubic-bezier(.2,.8,.2,1) forwards}
+.screen.out{animation:out .5s ease forwards}
+@keyframes in{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+@keyframes out{to{opacity:0;transform:scale(.97)}}
+.screen.active::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:radial-gradient(circle at 50% 40%,#f2a65c22,transparent 60%);
+  animation:screenFlash .8s ease forwards}
+@keyframes screenFlash{to{opacity:0}}
+
+.grain{position:fixed;inset:-50%;z-index:30;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");animation:grain .25s steps(2) infinite}
+@keyframes grain{0%{transform:translate(0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
+.stars{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 20%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 80% 28%,#fff7 0 1px,transparent 2px),radial-gradient(circle at 65% 75%,#fff6 0 1px,transparent 2px),radial-gradient(circle at 30% 80%,#fff5 0 1px,transparent 2px);background-size:180px 180px,230px 230px,260px 260px,210px 210px;opacity:.4;z-index:1}
+
+.petals{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.petal{position:absolute;bottom:-10%;font-size:14px;opacity:0;animation:drift linear infinite;will-change:transform,opacity}
+@keyframes drift{
+  0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:0}
+  8%{opacity:.55}
+  50%{transform:translateY(-55vh) translateX(3vw) rotate(160deg)}
+  92%{opacity:.4}
+  100%{transform:translateY(-108vh) translateX(-2vw) rotate(320deg);opacity:0}
+}
+
+.eyebrow{font:600 10px/1.2 "Poppins",Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;opacity:.72;color:var(--rose)}
+.tiny{font:600 10px/1.2 "Poppins",Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;opacity:.7}
+
+.thread-rule{width:0;height:2px;margin:12px 0 0;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 10px);position:relative;animation:threadDraw 1s .15s cubic-bezier(.2,.8,.2,1) forwards}
+.thread-rule::after{content:"";position:absolute;right:-4px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--gold);transform:translateY(-50%);box-shadow:0 0 10px #e9c07faa}
+@keyframes threadDraw{to{width:64px}}
+.reveal-card .thread-rule,.letter-intro .thread-rule{margin-left:auto;margin-right:auto}
+
+.mauli-corner{position:absolute;width:150px;height:150px;pointer-events:none;opacity:.16;z-index:1;background:repeating-linear-gradient(45deg,var(--rose-deep) 0 6px,var(--gold) 6px 12px)}
+.mauli-corner.tl{top:-70px;left:-70px;border-radius:50%}
+.mauli-corner.br{bottom:-70px;right:-70px;border-radius:50%}
+
+/* ================= toran: marigold garland across the top of the hero ================= */
+.toran{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-evenly;
+  padding:0 5vw;pointer-events:none}
+.toran::before{content:"";position:absolute;top:8px;left:2vw;right:2vw;height:2px;
+  background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 10px);opacity:.6}
+.toran span{width:15px;height:15px;margin-top:2px;border-radius:50% 50% 50% 0;
+  background:radial-gradient(circle at 35% 30%,var(--gold),var(--gold-deep));
+  box-shadow:0 6px 10px #0006;animation:toranSwing 3.4s ease-in-out infinite}
+.toran span:nth-child(3n+2){background:radial-gradient(circle at 35% 30%,var(--rose),var(--rose-deep));animation-delay:.5s}
+.toran span:nth-child(3n){animation-delay:1s}
+@keyframes toranSwing{50%{transform:rotate(10deg) translateY(2px)}}
+
+/* ================= screen 1 : gift (hold-to-open, 3D) ================= */
+#s1{background:radial-gradient(circle at 50% 35%,#4a2013,#1f120c 42%,#110908)}
+.orb{position:absolute;border-radius:50%;filter:blur(4px);opacity:.32}
+.orb-a{width:38vw;height:38vw;background:#b8542a;left:-14vw;top:-10vw;animation:orbDrift 9s ease-in-out infinite}
+.orb-b{width:32vw;height:32vw;background:#e6a45f;right:-14vw;bottom:-10vw;animation:orbDrift 11s ease-in-out infinite reverse}
+@keyframes orbDrift{50%{transform:translate(3%,2%) scale(1.06)}}
+.intro{text-align:center;position:relative;z-index:2}
+.intro .tiny{animation:fadeUp .7s .2s cubic-bezier(.2,.8,.2,1) both}
+.intro h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(52px,11vw,120px);font-weight:400;line-height:.9;margin:18px 0 20px;
+  animation:fadeUp .8s .32s cubic-bezier(.2,.8,.2,1) both}
+.intro h1 span,.reveal-card h2 span,.letter-intro h2 span{font-style:italic;color:var(--rose);background:linear-gradient(180deg,#f8ceA0,var(--rose) 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font:16px/1.7 "Poppins",Arial,sans-serif;font-weight:400;color:#e7d3c4;animation:fadeUp .8s .46s cubic-bezier(.2,.8,.2,1) both}
+.tap{font:10px "Poppins",Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;opacity:.55;margin-top:16px;transition:opacity .3s}
+#holdHint{animation:fadeUp .6s .95s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.gift-wrap{position:relative;width:180px;height:180px;margin:30px auto 0;perspective:700px;
+  animation:popIn .7s .6s cubic-bezier(.3,1.4,.4,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+.hold-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.ring-bg{fill:none;stroke:#ffffff14;stroke-width:2}
+.ring-fill{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:402;stroke-dashoffset:402;filter:drop-shadow(0 0 5px #e9c07f99);transition:stroke-dashoffset .05s linear}
+
+.gift{width:150px;height:150px;border:0;background:none;position:absolute;left:15px;top:15px;cursor:pointer;
+  filter:drop-shadow(0 25px 25px #0008);animation:float 3s ease-in-out infinite;transform-style:preserve-3d;
+  transition:transform .12s ease}
+.gift:active{transform:scale(.96)}
+.gift.opened{animation:none}
+.glow{position:absolute;left:50%;top:58%;width:150px;height:150px;background:radial-gradient(circle,#f2a65c55,transparent 70%);transform:translate(-50%,-50%);animation:glowPulse 2.6s ease-in-out infinite}
+@keyframes glowPulse{50%{opacity:.5;transform:translate(-50%,-50%) scale(1.15)}}
+.gift.opened .glow{animation:glowBurst .7s ease-out forwards}
+@keyframes glowBurst{to{transform:translate(-50%,-50%) scale(3.4);opacity:0}}
+.box{position:absolute;width:98px;height:70px;left:26px;top:52px;background:linear-gradient(135deg,#a94a3a,#6e2416);border-radius:4px 4px 10px 10px}
+.lid{position:absolute;width:112px;height:28px;left:19px;top:40px;background:#b8542a;border-radius:6px;transform:rotate(-2deg) rotateX(0deg);transform-origin:50% 90%;transition:transform .55s cubic-bezier(.3,1.6,.4,1),opacity .5s}
+.gift.opened .lid{transform:rotate(-2deg) rotateX(-135deg) translateY(-10px);opacity:0}
+.ribbon-v{position:absolute;width:14px;height:88px;left:69px;top:39px;background:linear-gradient(180deg,#fbe1ae,var(--gold-deep));z-index:2;transition:opacity .3s .15s}
+.ribbon-h{position:absolute;width:108px;height:11px;left:21px;top:65px;background:linear-gradient(90deg,#fbe1ae,var(--gold-deep));z-index:3;transition:opacity .3s .15s}
+.knot-deco{position:absolute;left:69px;top:59px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2d2,var(--gold-deep));z-index:4;box-shadow:0 2px 6px #0006;transition:opacity .3s .15s,transform .4s .15s}
+.gift.opened .ribbon-v,.gift.opened .ribbon-h,.gift.opened .knot-deco{opacity:0;transform:scale(.4) rotate(90deg)}
+.spark{position:absolute;color:var(--gold);font-size:20px;animation:spark 1.8s ease-in-out infinite}
+.spark.a{top:6px;right:0}
+.spark.b{top:26px;left:0;animation-delay:.5s}
+.spark.c{top:-6px;left:50%;font-size:13px;animation-delay:1s}
+@keyframes spark{50%{transform:translateY(-12px) scale(1.2);opacity:.4}}
+@keyframes float{50%{transform:translateY(-8px)}}
+.gift.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px) rotate(-2deg)}75%{transform:translateX(6px) rotate(2deg)}}
+
+/* ================= screen 2 : reveal ================= */
+#s2{background:radial-gradient(circle at 50% 30%,#5c2a17,#170e0a 70%)}
+.reveal-card{text-align:center;max-width:680px;padding:30px;display:flex;flex-direction:column;align-items:center}
+.big-heart{font-size:76px;line-height:1;color:var(--rose);animation:heartbeat 2s infinite;margin-top:22px}
+@keyframes heartbeat{50%{transform:scale(1.1)}}
+.reveal-card h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(40px,7vw,76px);font-weight:400;line-height:1.05;margin:18px 0}
+.reveal-card p,.letter-intro p{font:16px/1.7 "Poppins",Arial,sans-serif;color:#e7d3c4;margin-bottom:28px}
+
+.pill{border:1px solid #ffffff38;background:#ffffff0d;color:#fff;padding:14px 24px;border-radius:999px;cursor:pointer;backdrop-filter:blur(12px);transition:.3s;font:600 12px "Poppins",Arial,sans-serif;position:relative;overflow:hidden}
+.pill::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:translateX(-120%);transition:.6s}
+@media(hover:hover){.pill:hover::before{transform:translateX(120%)}.pill:hover{background:#fff;color:#33190f;transform:translateY(-3px) translateZ(10px);box-shadow:0 14px 30px #0006}}
+.pill:active{transform:scale(.96)}
+.pill b{margin-left:12px}
+
+/* ================= screen 3 : photos (3D flip cards) ================= */
+#s3{background:linear-gradient(135deg,#2c160d,#4a2416)}
+#s4b,#s4c{background:linear-gradient(135deg,#1a120c,#352010)}
+#s5{background:radial-gradient(circle at 50% 35%,#55261a,#170e0a)}
+#s6{background:#e8d6bd;color:var(--ink)}
+#s7{background:radial-gradient(circle at 50% 25%,#55251a,#140b09)}
+
+.section-head{position:absolute;top:7vh;left:7vw;z-index:5}
+.section-head h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(36px,6vw,72px);line-height:1;font-weight:400;margin-top:14px}
+.hint-line{font:italic 14px "Cormorant Garamond",Georgia,serif;opacity:.6;margin-top:10px}
+
+.memory-stage{width:min(1050px,90vw);height:min(650px,72vh);position:relative;margin-top:5vh;perspective:1600px}
+.photo-card{position:absolute;width:clamp(190px,23vw,270px);cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  transform-style:preserve-3d;opacity:0;animation:cardIn .7s cubic-bezier(.2,.8,.2,1) forwards}
+.photo-card:nth-child(1){animation-delay:.05s}.photo-card:nth-child(2){animation-delay:.16s}
+.photo-card:nth-child(3){animation-delay:.27s}.photo-card:nth-child(4){animation-delay:.38s}
+@keyframes cardIn{from{opacity:0;transform:translateY(-36px) rotate(-6deg) scale(.88)}to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+.card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;perspective:1400px;transition:transform .7s cubic-bezier(.4,.2,.2,1)}
+.photo-card.flipped .card-inner{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px}
+.card-face.front{background:#f9f1e4;padding:10px 10px 38px;color:#382b30;box-shadow:0 25px 55px #0008}
+.card-face.front .tape{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);width:56px;height:22px;background:#ffd27a66;border:1px solid #ffffff40;box-shadow:0 4px 8px #0004}
+.card-face.front img{width:100%;height:clamp(230px,29vw,320px);object-fit:cover;display:block}
+.card-face.front span{font:italic 17px "Cormorant Garamond",Georgia,serif;display:block;padding:12px 6px 0}
+.card-face.back{transform:rotateY(180deg);background:linear-gradient(160deg,#4a2416,#2c160d);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;box-shadow:0 25px 55px #0008;border:1px solid #ffffff14}
+.quote-mark{font-family:"Playfair Display",Georgia,serif;font-size:44px;color:var(--rose);opacity:.5;line-height:.5;margin-bottom:6px}
+.card-face.back p{font:italic 18px/1.5 "Cormorant Garamond",Georgia,serif;color:#f9ece1}
+.c1{left:4%;top:16%;transform:rotate(-8deg);z-index:2}
+.c2{right:6%;top:2%;transform:rotate(6deg);z-index:3}
+.c3{left:27%;bottom:2%;transform:rotate(-4deg);z-index:4}
+.c4{right:22%;bottom:8%;transform:rotate(7deg);z-index:1}
+@media(hover:hover){.photo-card:not(.flipped):hover{transform:translateY(-14px) rotate(0deg) scale(1.05) translateZ(30px);z-index:10;box-shadow:0 35px 70px #000a}}
+.floating-next{position:absolute;bottom:6vh;right:7vw;z-index:10}
+
+/* ================= video screens: curtain reveal ================= */
+.single-video-wrap{width:min(760px,82vw);margin-top:11vh;position:relative;z-index:2}
+.single-video-wrap .video-card{width:100%;max-width:none;min-width:0}
+.curtain-stage{position:relative;width:100%;aspect-ratio:16/10;max-height:58vh;border-radius:20px;overflow:hidden;
+  background:#0a0705;border:1px solid #ffffff24;box-shadow:0 30px 70px #000b,0 0 0 7px #ffffff08,0 0 45px #d9793318}
+.curtain-stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(.55)}
+.curtain-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0a0705}
+.curtain{position:absolute;top:0;bottom:0;width:52%;z-index:3;
+  background:
+    repeating-linear-gradient(90deg,#00000022 0 3px,transparent 3px 7px),
+    linear-gradient(160deg,#8a3a2a,#4a1f16 55%,#2c1410);
+  box-shadow:inset 0 0 60px #00000066;transition:transform .9s cubic-bezier(.6,-0.1,.2,1)}
+.curtain.left{left:0;border-right:2px dashed #ffd27a77;transform-origin:left}
+.curtain.right{right:0;border-left:2px dashed #ffd27a77;transform-origin:right}
+.curtain-stage.open .curtain.left{transform:translateX(-102%)}
+.curtain-stage.open .curtain.right{transform:translateX(102%)}
+.curtain-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;
+  width:104px;height:104px;border-radius:50%;border:1px solid #ffffff3a;background:#1f120ccc;backdrop-filter:blur(6px);
+  color:#fff4e4;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  font:600 9px "Poppins",Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase;transition:.35s;
+  box-shadow:0 12px 30px #0009}
+.curtain-btn-ring{width:26px;height:26px;border-radius:50%;border:2px solid var(--gold);position:relative}
+.curtain-btn-ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--gold);animation:ringPulse 1.8s ease-in-out infinite}
+@keyframes ringPulse{50%{transform:scale(1.4);opacity:.4}}
+@media(hover:hover){.curtain-btn:hover{transform:translate(-50%,-50%) scale(1.08);background:#33200fe6}}
+.curtain-stage.open .curtain-btn{opacity:0;transform:translate(-50%,-50%) scale(.5);pointer-events:none}
+.video-card span{display:block;font:11px "Poppins",Arial,sans-serif;letter-spacing:1px;margin-top:11px;opacity:.75;text-align:center}
+.video-card.featured{position:relative}
+.video-card.featured:before{content:"✦  A LITTLE SURPRISE  ✦";position:absolute;z-index:5;top:-15px;left:50%;transform:translateX(-50%);font:700 8px "Poppins",Arial,sans-serif;letter-spacing:2px;color:#ffdcb0;background:#2c170ce8;border:1px solid #ffffff1f;padding:7px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 25px #0007}
+.video-next{position:fixed;right:7vw;bottom:5vh;z-index:50;box-shadow:0 14px 35px #0008;background:#ffffff18}
+@media(hover:hover){.video-next:hover{background:#fff;color:#33190f}}
+
+/* ================= screen 5/6 : letter (3D envelope) ================= */
+.letter-intro{text-align:center;display:flex;flex-direction:column;align-items:center}
+.letter-intro h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(42px,7vw,80px);font-weight:400;line-height:1;margin:16px 0}
+.envelope{position:relative;width:260px;height:175px;border:0;background:transparent;margin:30px auto 0;cursor:pointer;perspective:900px;
+  filter:drop-shadow(0 25px 25px #0008);transition:transform .4s;transform-style:preserve-3d}
+@media(hover:hover){.envelope:hover{transform:translateY(-7px) scale(1.02)}}
+.envelope:active{transform:scale(.98)}
+.env-back{position:absolute;inset:0;background:#f6e3c8;border-radius:5px;box-shadow:0 15px 30px #0004}
+.paper{position:absolute;background:#fffaf2;width:82%;height:82%;left:9%;top:5%;border-radius:3px;transition:transform .6s .1s ease}
+.envelope.opening .paper{transform:translateY(-46px)}
+.flap{position:absolute;inset:0;background:#e8b45e;clip-path:polygon(0 0,100% 0,50% 58%);z-index:3;transform-origin:50% 0%;transition:transform .6s cubic-bezier(.4,.1,.3,1)}
+.envelope.opening .flap{transform:rotateX(-165deg)}
+.seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c9622e,#7a2c17);display:grid;place-items:center;z-index:5;font-size:22px;color:#fff3e0;box-shadow:0 5px 15px #0005;transition:transform .35s ease,opacity .35s .1s}
+.envelope.opening .seal{transform:translate(-50%,-50%) scale(1.6) rotate(20deg);opacity:0}
+.thread-tie{position:absolute;left:50%;top:34%;width:70px;height:12px;transform:translateX(-50%);border-top:2px dashed var(--gold);opacity:.8;z-index:4;transition:opacity .3s}
+.envelope.opening .thread-tie{opacity:0}
+.paper-letter{width:min(720px,88vw);max-height:86vh;overflow:auto;background:#fffaf2;padding:clamp(28px,6vw,65px);box-shadow:0 30px 80px #4a251755;border-radius:3px;position:relative;
+  animation:unfold .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes unfold{from{transform:scaleY(.75) translateY(30px);opacity:0}to{transform:scaleY(1) translateY(0);opacity:1}}
+.letter-top{font:700 9px "Poppins",Arial,sans-serif;letter-spacing:4px;color:#a4703a;border-bottom:1px solid #d9c2a3;padding-bottom:14px}
+.paper-letter h2{font-family:"Playfair Display",Georgia,serif;font-size:44px;font-weight:400;margin:30px 0 22px}
+.paper-letter p{font:18px/1.85 "Cormorant Garamond",Georgia,serif;color:#4d3f37;margin:0 0 18px}
+.signature{margin-top:28px!important;font-style:italic}
+.dark{background:#3a2415;color:#fff}
+
+/* ================= screen 7 : final ================= */
+#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.final{text-align:center;max-width:700px;padding:20px;position:relative;z-index:2}
+.final-photo{width:190px;height:190px;border-radius:50%;padding:6px;background:conic-gradient(from 0deg,var(--gold),var(--rose),var(--gold));margin:0 auto 30px;box-shadow:0 0 0 1px #fff2,0 25px 70px #0008;animation:spin 14s linear infinite}
+.final-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;background:#150a0c;animation:counterspin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes counterspin{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+.final h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(42px,7vw,76px);font-weight:400;margin:16px 0}
+.final-line{font:16px/1.8 "Poppins",Arial,sans-serif;color:#e7d3c4}
+.confetti-text{margin:22px 0 8px;color:var(--rose);font:italic 20px "Cormorant Garamond",Georgia,serif}
+
+.secret-heart{display:block;margin:26px auto 6px;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff30;
+  background:#ffffff0d;color:var(--rose);font-size:22px;cursor:pointer;transition:.25s}
+.secret-heart:active{transform:scale(.85)}
+.secret-heart.pulse{animation:secretPulse .4s ease}
+@keyframes secretPulse{50%{transform:scale(1.35);color:#fff}}
+.secret-hint{font:10px "Poppins",Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;opacity:.4;margin-bottom:18px}
+.secret-msg{max-width:420px;margin:0 auto 22px;font:italic 17px/1.6 "Cormorant Garamond",Georgia,serif;color:#ffe9d2;
+  background:#ffffff0d;border:1px solid #ffffff26;border-radius:14px;padding:16px 20px;opacity:0;transform:translateY(10px) scale(.96);
+  transition:opacity .5s,transform .5s;pointer-events:none}
+.secret-msg.show{opacity:1;transform:translateY(0) scale(1)}
+
+.restart{border:0;background:none;color:#fff9;border-bottom:1px solid #fff5;padding:7px;cursor:pointer;font:11px "Poppins",Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;transition:.3s;margin-top:6px}
+@media(hover:hover){.restart:hover{color:#fff;border-color:#fff}}
+
+/* ================= mobile ================= */
+@media(max-width:700px){
+  html,body{height:100%}
+  .screen{min-height:100dvh}
+  .rakhi-thread{right:auto;left:50%;top:auto;bottom:14px;transform:translateX(-50%);flex-direction:row;gap:10px}
+  .rakhi-thread::before{left:2px;right:2px;top:50%;bottom:auto;width:auto;height:1px;transform:translateY(-50%)}
+  .thread-bow{margin-top:0;margin-left:2px}
+  .toran span{width:12px;height:12px}
+
+  #s3.active{display:block}
+  #s3{overflow-y:auto;padding-bottom:40px}
+  #s3 .section-head{position:static;padding:6vh 7vw 0}
+  .hint-line{display:none}
+  .memory-stage{height:auto;width:92vw;display:grid;grid-template-columns:1fr 1fr;gap:18px;position:static;margin:26px auto 0;perspective:1000px}
+  .photo-card{position:static;width:100%;transform:none!important}
+  .card-inner{aspect-ratio:3/4}
+  .card-face.front{padding:6px 6px 30px}
+  .card-face.front img{height:100%;position:absolute;inset:6px 6px 30px}
+  .card-face.front span{position:absolute;bottom:8px;left:8px;right:8px;font-size:14px}
+  .card-face.back p{font-size:15px}
+  .floating-next{position:static;display:block;width:max-content;margin:26px auto 0}
+
+  .video-screen{align-items:flex-start;padding-top:0}
+  .video-screen .section-head{top:5vh}
+  .single-video-wrap{width:88vw;margin-top:27vh}
+  .curtain-stage{aspect-ratio:4/3;max-height:48vh;border-radius:17px}
+  .curtain-btn{width:88px;height:88px}
+  .video-next{right:6vw;bottom:80px;padding:13px 19px;box-shadow:0 12px 30px #0009;background:#ffffff20}
+
+  .paper-letter{max-height:82vh}
+  .paper-letter p{font-size:16px}
+  .envelope{width:220px;height:150px}
+
+  .final{padding-bottom:80px}
+}
+
+/* ================= reduced motion ================= */
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.15s!important;scroll-behavior:auto!important}
+  .petal{display:none}
+  .orb{animation:none}
+}

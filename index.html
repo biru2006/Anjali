@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Little Something For Anjali</title>
+<meta name="theme-color" content="#1c0d10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ambient layers -->
+<div class="grain"></div>
+<div class="stars"></div>
+<div class="petals" id="petals"></div>
+
+<!-- preloader -->
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <div class="bloom-loader" aria-hidden="true">
+      <span class="petal-l" style="--r:0deg"></span>
+      <span class="petal-l" style="--r:60deg"></span>
+      <span class="petal-l" style="--r:120deg"></span>
+      <span class="petal-l" style="--r:180deg"></span>
+      <span class="petal-l" style="--r:240deg"></span>
+      <span class="petal-l" style="--r:300deg"></span>
+      <span class="bloom-center"></span>
+    </div>
+    <p class="preloader-text">tying the thread<span class="dots"><i>.</i><i>.</i><i>.</i></span></p>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</div>
+
+<!-- progress thread (signature nav) -->
+<nav class="rakhi-thread" id="rakhiThread" aria-hidden="true">
+  <span class="knot" data-i="0"></span>
+  <span class="knot" data-i="1"></span>
+  <span class="knot" data-i="2"></span>
+  <span class="knot" data-i="3"></span>
+  <span class="knot" data-i="4"></span>
+  <span class="knot" data-i="5"></span>
+  <span class="knot" data-i="6"></span>
+  <span class="knot" data-i="7"></span>
+  <span class="thread-bow">🎀</span>
+</nav>
+
+<main id="app">
+
+<section class="screen active" id="s1">
+  <div class="toran" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="orb orb-a"></div><div class="orb orb-b"></div>
+  <div class="mauli-corner tl"></div><div class="mauli-corner br"></div>
+  <div class="intro">
+    <div class="tiny">a little something...</div>
+    <h1>For <span>Anjali</span></h1>
+    <p class="sub">There is something waiting for you.<br>Hold the box to untie it.</p>
+
+    <div class="gift-wrap">
+      <svg class="hold-ring" viewBox="0 0 148 148" aria-hidden="true">
+        <circle class="ring-bg" cx="74" cy="74" r="64"></circle>
+        <circle class="ring-fill" id="ringFill" cx="74" cy="74" r="64"></circle>
+      </svg>
+      <button class="gift" id="giftBtn" aria-label="Press and hold to untie the surprise">
+        <span class="glow"></span>
+        <span class="lid"></span><span class="box"></span>
+        <span class="ribbon-v"></span><span class="ribbon-h"></span>
+        <span class="knot-deco"></span>
+        <span class="spark a">✦</span><span class="spark b">✦</span><span class="spark c">✦</span>
+      </button>
+    </div>
+    <p class="tap" id="holdHint">press &amp; hold</p>
+  </div>
+</section>
+
+<section class="screen" id="s2">
+  <div class="reveal-card">
+    <div class="eyebrow">SURPRISE UNLOCKED</div>
+    <div class="thread-rule"></div>
+    <div class="big-heart">✿</div>
+    <h2>Happy Raksha Bandhan,<br><span>Anjali.</span></h2>
+    <p>I made this little corner of the internet just for you.</p>
+    <button class="pill" data-next="s3">Start the little journey <b>→</b></button>
+  </div>
+</section>
+
+<section class="screen" id="s3">
+  <div class="section-head">
+    <div class="eyebrow">A FEW FAVORITES</div>
+    <div class="thread-rule"></div>
+    <h2>Some moments<br>I wanted to keep.</h2>
+    <p class="hint-line">tap a photo to flip it ✦</p>
+  </div>
+  <div class="memory-stage" id="memoryStage">
+    <div class="photo-card c1" tabindex="0" role="button" aria-label="Flip photo">
+      <div class="card-inner">
+        <div class="card-face front"><div class="tape"></div><img src="assets/img/photo-1.jpg" alt="" loading="lazy"><span>that smile.</span></div>
+        <div class="card-face back"><span class="quote-mark">“</span><p>That smile could talk me out of literally anything.</p></div>
+      </div>
+    </div>
+    <div class="photo-card c2" tabindex="0" role="button" aria-label="Flip photo">
+      <div class="card-inner">
+        <div class="card-face front"><div class="tape"></div><img src="assets/img/photo-5.jpg" alt="" loading="lazy"><span>pure sunshine.</span></div>
+        <div class="card-face back"><span class="quote-mark">“</span><p>Certified 100% sunshine. No filter needed.</p></div>
+      </div>
+    </div>
+    <div class="photo-card c3" tabindex="0" role="button" aria-label="Flip photo">
+      <div class="card-inner">
+        <div class="card-face front"><div class="tape"></div><img src="assets/img/photo-6.jpg" alt="" loading="lazy"><span>the glasses era.</span></div>
+        <div class="card-face back"><span class="quote-mark">“</span><p>Nerd mode: activated. Still adorable.</p></div>
+      </div>
+    </div>
+    <div class="photo-card c4" tabindex="0" role="button" aria-label="Flip photo">
+      <div class="card-inner">
+        <div class="card-face front"><div class="tape"></div><img src="assets/img/photo-4.jpg" alt="" loading="lazy"><span>little details.</span></div>
+        <div class="card-face back"><span class="quote-mark">“</span><p>Even in black &amp; white, you're the brightest thing in frame.</p></div>
+      </div>
+    </div>
+  </div>
+  <button class="pill floating-next" data-next="s4b">There is more <b>→</b></button>
+</section>
+
+<section class="screen video-screen" id="s4b" data-video="assets/video/video-1.mp4">
+  <div class="section-head"><div class="eyebrow">MOVING MEMORY · 01</div><div class="thread-rule"></div><h2>One little moment<br>worth replaying.</h2></div>
+  <div class="single-video-wrap">
+    <div class="video-card featured">
+      <div class="curtain-stage">
+        <img class="poster" src="assets/img/video-1-poster.jpg" alt="">
+        <div class="curtain left"></div>
+        <div class="curtain right"></div>
+        <button class="curtain-btn" aria-label="Pull the thread to reveal the video">
+          <span class="curtain-btn-ring"></span>
+          <span class="curtain-btn-txt">pull the thread</span>
+        </button>
+        <video playsinline controls preload="none" poster="assets/img/video-1-poster.jpg"></video>
+      </div>
+      <span>01 · a little moment</span>
+    </div>
+  </div>
+  <button class="pill video-next" data-next="s4c">One more <b>→</b></button>
+</section>
+
+<section class="screen video-screen" id="s4c" data-video="assets/video/video-3.mp4">
+  <div class="section-head"><div class="eyebrow">MOVING MEMORY · 02</div><div class="thread-rule"></div><h2>And this one...<br>save it.</h2></div>
+  <div class="single-video-wrap">
+    <div class="video-card featured">
+      <div class="curtain-stage">
+        <img class="poster" src="assets/img/video-3-poster.jpg" alt="">
+        <div class="curtain left"></div>
+        <div class="curtain right"></div>
+        <button class="curtain-btn" aria-label="Pull the thread to reveal the video">
+          <span class="curtain-btn-ring"></span>
+          <span class="curtain-btn-txt">pull the thread</span>
+        </button>
+        <video playsinline controls preload="none" poster="assets/img/video-3-poster.jpg"></video>
+      </div>
+      <span>02 · keep this one</span>
+    </div>
+  </div>
+  <button class="pill video-next" data-next="s5">One last thing <b>→</b></button>
+</section>
+
+<section class="screen" id="s5">
+  <div class="letter-intro">
+    <div class="eyebrow">PRIVATE MESSAGE</div>
+    <div class="thread-rule"></div>
+    <h2>This part is<br><span>only for you.</span></h2>
+    <p>Don't rush this one.</p>
+    <button class="envelope" id="letterBtn" aria-label="Break the seal to read the letter">
+      <div class="env-back"></div><div class="paper"></div><div class="flap"></div>
+      <div class="seal"><span>✿</span></div>
+      <div class="thread-tie"></div>
+    </button>
+    <div class="tap">tap the seal</div>
+  </div>
+</section>
+
+<section class="screen" id="s6">
+  <div class="paper-letter">
+    <div class="letter-top">A LETTER FOR ANJALI</div>
+    <h2>Hey Anjali,</h2>
+    <p>Some people make ordinary days feel a little less ordinary. You are one of those people.</p>
+    <p>So this year, instead of sending a simple wish, I wanted to make you something you could actually open, explore, and smile through.</p>
+    <p>Thank you for all the little moments, the laughs, the random conversations, and all the memories that somehow become the best ones.</p>
+    <p>I hope you always keep that smile, keep being exactly who you are, and know that you are genuinely special.</p>
+    <p class="signature">Happy Raksha Bandhan,<br><strong>Always cheering for you. ♡</strong></p>
+    <button class="pill dark" data-next="s7">Finish the surprise <b>→</b></button>
+  </div>
+</section>
+
+<section class="screen" id="s7">
+  <canvas id="confetti"></canvas>
+  <div class="final">
+    <div class="final-photo"><img src="assets/img/photo-1.jpg" alt=""></div>
+    <div class="eyebrow">THE END ✦</div>
+    <h2>For the record...</h2>
+    <p class="final-line">You deserve all the good things.<br>And a ridiculous amount of happiness.</p>
+    <div class="confetti-text">✿ &nbsp; Happy Raksha Bandhan, Anjali &nbsp; ✿</div>
+
+    <button class="secret-heart" id="secretHeart" aria-label="tap me">♡</button>
+    <p class="secret-hint">psst. tap the heart a few times.</p>
+    <div class="secret-msg" id="secretMsg">P.S. — Whatever you chase next, I've got your back. Every single time.</div>
+
+    <button class="restart" id="restart">Replay the surprise ↻</button>
+  </div>
+</section>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
